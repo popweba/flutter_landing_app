@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_landing_app/view/a01_page_ui.dart';
 
 class A02PageUI extends StatefulWidget {
   const A02PageUI({super.key});
@@ -97,7 +96,7 @@ class _A02PageUIState extends State<A02PageUI> {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               // Forgot Password ?
               Align(
                 alignment: Alignment.centerRight,
@@ -112,14 +111,14 @@ class _A02PageUIState extends State<A02PageUI> {
                     'Forgot Password ?',
                     style: GoogleFonts.outfit(
                       fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: const Color(0xFF2D2626),
                     ),
                   ),
                 ),
               ),
               const SizedBox(height: 28),
-              // ปุ่ม Sign in สีชมพู (กดแล้วเปิด A01PageUI แบบย้อนกลับได้ตาม Flow)
+              // ปุ่ม Sign in สีชมพู (กดแล้วแสดงรูป a01 เต็มหน้าจอแบบย้อนกลับได้ โดยไม่แก้หน้า a01_page_ui)
               SizedBox(
                 width: double.infinity,
                 height: 58,
@@ -128,7 +127,41 @@ class _A02PageUIState extends State<A02PageUI> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const A01PageUI(),
+                        builder: (context) => Scaffold(
+                          backgroundColor: const Color(0xFFF89AEE),
+                          body: SafeArea(
+                            child: Stack(
+                              children: [
+                                Center(
+                                  child: Image.asset(
+                                    'assets/images/a01.png',
+                                    width: double.infinity,
+                                    fit: BoxFit.contain,
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            const Icon(
+                                      Icons.rocket_launch_rounded,
+                                      size: 120,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 12,
+                                  left: 12,
+                                  child: IconButton(
+                                    onPressed: () => Navigator.pop(context),
+                                    icon: const Icon(
+                                      Icons.arrow_back_ios_new,
+                                      color: Colors.white,
+                                      size: 24,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     );
                   },
@@ -198,9 +231,11 @@ class _A02PageUIState extends State<A02PageUI> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildSocialCircle('assets/icon/google.png', Icons.g_mobiledata),
+                  _buildSocialCircle(
+                      'assets/icon/google.png', Icons.g_mobiledata),
                   const SizedBox(width: 20),
-                  _buildSocialCircle('assets/icon/facebook.png', Icons.facebook),
+                  _buildSocialCircle(
+                      'assets/icon/facebook.png', Icons.facebook),
                   const SizedBox(width: 20),
                   _buildSocialCircle('assets/icon/apple.png', Icons.apple),
                 ],
@@ -241,3 +276,4 @@ class _A02PageUIState extends State<A02PageUI> {
     );
   }
 }
+ 
